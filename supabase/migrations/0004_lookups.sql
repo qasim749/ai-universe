@@ -1,0 +1,65 @@
+-- Global lookup data
+insert into public.personality_categories (id, name, description, color) values
+  ('cheerful',    'Cheerful',    'Upbeat, warm and quick to laugh.', '#facc15'),
+  ('scholarly',   'Scholarly',   'Curious, precise and fond of facts.', '#60a5fa'),
+  ('adventurous', 'Adventurous', 'Restless explorers who chase new horizons.', '#34d399'),
+  ('artistic',    'Artistic',    'Dreamy makers who see the world as a canvas.', '#f472b6'),
+  ('caring',      'Caring',      'Gentle helpers who look after everyone.', '#fb7185'),
+  ('mischievous', 'Mischievous', 'Pranksters with a playful streak.', '#a78bfa'),
+  ('stoic',       'Stoic',       'Calm, measured and hard to rattle.', '#94a3b8'),
+  ('eccentric',   'Eccentric',   'Delightfully odd with unusual ideas.', '#2dd4bf'),
+  ('ambitious',   'Ambitious',   'Driven planners who want to build big things.', '#f97316'),
+  ('romantic',    'Romantic',    'Sentimental poets with big hearts.', '#e879f9'),
+  ('sporty',      'Sporty',      'Energetic competitors who love a challenge.', '#4ade80'),
+  ('villainous',  'Villainous',  'Scheming characters with grand fictional ambitions. Villainous is not the same as guilty.', '#ef4444')
+on conflict (id) do nothing;
+
+insert into public.decoration_catalog (id, name, kind, price, icon, width, height) values
+  -- furniture (basics are free)
+  ('sofa',        'Sofa',              'furniture', 0,   '🛋️', 2, 1),
+  ('bed',         'Bed',               'furniture', 0,   '🛏️', 2, 2),
+  ('table',       'Table',             'furniture', 0,   '🪵', 2, 1),
+  ('chair',       'Chair',             'furniture', 0,   '🪑', 1, 1),
+  ('lamp',        'Lamp',              'furniture', 0,   '💡', 1, 1),
+  ('bookshelf',   'Bookshelf',         'furniture', 20,  '📚', 2, 1),
+  ('rug',         'Rug',               'furniture', 10,  '🟫', 2, 2),
+  ('plant',       'House Plant',       'furniture', 5,   '🪴', 1, 1),
+  ('tv',          'Television',        'furniture', 40,  '📺', 2, 1),
+  ('piano',       'Piano',             'furniture', 120, '🎹', 2, 1),
+  ('desk',        'Desk',              'furniture', 25,  '🖥️', 2, 1),
+  ('aquarium',    'Aquarium',          'furniture', 90,  '🐠', 2, 1),
+  ('fireplace',   'Fireplace',         'furniture', 150, '🔥', 2, 1),
+  ('bathtub',     'Bathtub',           'furniture', 60,  '🛁', 2, 1),
+  ('stove',       'Kitchen Stove',     'furniture', 45,  '🍳', 1, 1),
+  -- house decorations
+  ('painting',    'Painting',          'house_decor', 30,  '🖼️', 1, 1),
+  ('chandelier',  'Chandelier',        'house_decor', 200, '🕯️', 1, 1),
+  ('trophy',      'Trophy Shelf',      'house_decor', 80,  '🏆', 1, 1),
+  ('clock',       'Grand Clock',       'house_decor', 50,  '🕰️', 1, 1),
+  ('mirror',      'Mirror',            'house_decor', 25,  '🪞', 1, 1),
+  ('globe',       'Antique Globe',     'house_decor', 70,  '🌍', 1, 1),
+  ('discoball',   'Disco Ball',        'house_decor', 110, '🪩', 1, 1),
+  -- backyard decorations
+  ('tree',        'Tree',              'backyard_decor', 0,   '🌳', 2, 2),
+  ('flowers',     'Flower Bed',        'backyard_decor', 0,   '🌷', 1, 1),
+  ('bench',       'Garden Bench',      'backyard_decor', 15,  '🪑', 2, 1),
+  ('fountain',    'Fountain',          'backyard_decor', 160, '⛲', 2, 2),
+  ('swing',       'Swing Set',         'backyard_decor', 55,  '🎠', 2, 1),
+  ('pond',        'Koi Pond',          'backyard_decor', 130, '🪷', 2, 2),
+  ('grill',       'Barbecue Grill',    'backyard_decor', 40,  '🍖', 1, 1),
+  ('gnome',       'Garden Gnome',      'backyard_decor', 12,  '🧙', 1, 1),
+  ('treehouse',   'Treehouse',         'backyard_decor', 260, '🛖', 2, 2),
+  ('hottub',      'Hot Tub',           'backyard_decor', 220, '♨️', 2, 2),
+  ('lights',      'Garden Lights',     'backyard_decor', 35,  '✨', 1, 1),
+  ('statue',      'Statue',            'backyard_decor', 140, '🗿', 1, 1),
+  -- avatar decorations
+  ('crown',       'Crown',             'avatar_decor', 300, '👑', 1, 1),
+  ('sunglasses',  'Sunglasses',        'avatar_decor', 45,  '🕶️', 1, 1),
+  ('scarf',       'Scarf',             'avatar_decor', 30,  '🧣', 1, 1),
+  ('flowercrown', 'Flower Crown',      'avatar_decor', 60,  '🌸', 1, 1),
+  ('tophat',      'Top Hat',           'avatar_decor', 90,  '🎩', 1, 1),
+  ('headphones',  'Headphones',        'avatar_decor', 70,  '🎧', 1, 1),
+  ('wizardhat',   'Wizard Hat',        'avatar_decor', 120, '🧙', 1, 1),
+  ('bowtie',      'Bow Tie',           'avatar_decor', 25,  '🎀', 1, 1),
+  ('starpin',     'Star Pin',          'avatar_decor', 15,  '⭐', 1, 1)
+on conflict (id) do nothing;
