@@ -69,7 +69,7 @@ export default function CityMap({ palette, spaces, roads, houses, chars, animals
           const ty = arrived && c.target_y != null ? c.target_y - c.y : 0;
           const r = c.life_stage === "adult" ? 1 : c.life_stage === "child" ? 0.8 : 0.6;
           return (
-            <g key={c.id} className="walker" style={{ transform: `translate(${tx}px, ${ty}px)` }} onClick={() => setSelected(c.id)} cursor="pointer">
+            <g key={c.id} className={arrived ? "walker" : undefined} style={{ transform: `translate(${tx}px, ${ty}px)` }} onClick={() => setSelected(c.id)} cursor="pointer">
               <g className="walker-body">
                 <circle cx={c.x} cy={c.y + r * 1.2} r={r * 1.1} fill={c.prison ? "#f97316" : c.shirt} stroke={c.villain ? "#ef4444" : "none"} strokeWidth=".25" />
                 <circle cx={c.x} cy={c.y} r={r * 0.85} fill={c.skin} />
@@ -79,7 +79,7 @@ export default function CityMap({ palette, spaces, roads, houses, chars, animals
               {bubbles[c.id] ? (
                 <g>
                   <rect x={c.x - 9} y={c.y - 6.4} width="18" height="4" rx="1.2" fill="#fff" opacity=".95" />
-                  <text x={c.x} y={c.y - 3.8} fontSize="1.35" textAnchor="middle" fill="#111827">{bubbles[c.id].length > 34 ? bubbles[c.id].slice(0, 33) + "…" : bubbles[c.id]}</text>
+                  <text x={c.x} y={c.y - 3.8} fontSize="1.35" textAnchor="middle" fill="#111827">{bubbles[c.id].length > 26 ? bubbles[c.id].slice(0, 25) + "…" : bubbles[c.id]}</text>
                 </g>
               ) : null}
             </g>

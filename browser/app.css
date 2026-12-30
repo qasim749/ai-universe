@@ -1,0 +1,7 @@
+@import "../src/app/globals.css";
+@font-face { font-family: "Nunito"; font-weight: 200 1000; font-display: swap; src: url("nunito.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap; src: url("space-grotesk.woff2") format("woff2"); }
+:root { --font-body: "Nunito"; --font-display-face: "Space Grotesk"; }
+button:not(:disabled), [role="switch"] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-aqua); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .walker { transition: none; } .walker-body, .pop { animation: none; } }

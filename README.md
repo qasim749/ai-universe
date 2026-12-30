@@ -6,7 +6,18 @@ Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 and Su
 
 > Everything in AI Universe is fiction. AI emotions are generated behaviour. Coins are fictional and can't be exchanged for money, and there is no gambling. Takeovers, escapes and death sentences are abstract, non-graphic, reversible game-state changes.
 
-## Setup
+**Play it now: <https://qasim749.github.io/ai-universe/>**
+
+## Two versions
+
+- **Browser version** (`browser/`, built into `docs/`): runs entirely in the visitor's browser and is what GitHub Pages serves. Each visitor gets their own universe, saved in that browser. It has no accounts, no friend chats and no Claude; the AIs use built-in dialogue.
+  - `npm run build:pages` rebuilds `docs/`. Commit the result to publish it.
+  - `npm run test:browser` runs the simulation for thousands of ticks and checks the rules throughout.
+- **Full version** (`src/`, `supabase/`): accounts, a shared database, friends and optional Claude dialogue. It needs the setup below. It has not yet been run against a live database.
+
+Fonts: Nunito and Space Grotesk, both under the SIL Open Font License 1.1.
+
+## Setup (full version)
 
 1. **Install** Node 20 or later, then run `npm install`.
 2. **Create a Supabase project** at <https://supabase.com>.

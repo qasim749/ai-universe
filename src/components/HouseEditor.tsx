@@ -86,7 +86,7 @@ export default function HouseEditor({ houseId, rooms, backyard, items: initial, 
         <button onClick={() => setTab(-1)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${tab === -1 ? "bg-emerald-500/30" : "bg-panel-2 text-muted"}`}>🌿 Backyard · {backyard.theme}</button>
       </div>
       <div className="flex flex-col gap-4 lg:flex-row">
-        <div className="overflow-auto rounded-xl border border-line p-2" style={{ background: room ? room.wall : "#14532d" }}>
+        <div className="overflow-auto rounded-xl border border-line p-2 lg:self-start" style={{ background: room ? room.wall : "#14532d" }}>
           <div ref={grid} onClick={onGridClick} onPointerMove={onPointerMove} onPointerUp={onPointerUp}
             className={`relative ${selected && !readOnly ? "cursor-crosshair" : ""}`}
             style={{ width: w * CELL, height: h * CELL, background: room ? room.floor : "#4ade80",
@@ -95,12 +95,12 @@ export default function HouseEditor({ houseId, rooms, backyard, items: initial, 
               const c = byId.get(it.item_id);
               const iw = (c?.width ?? 1) * CELL, ih = (c?.height ?? 1) * CELL;
               return (
-                <div key={it.id} onPointerDown={(e) => onPointerDown(e, it)} title={c?.name}
+                <div key={it.id} tabIndex={readOnly ? undefined : 0} onClick={(e) => e.stopPropagation()} onPointerDown={(e) => onPointerDown(e, it)} title={c?.name}
                   className={`group absolute grid place-items-center rounded-md ${readOnly ? "" : "cursor-grab hover:ring-2 hover:ring-violet-400 active:cursor-grabbing"}`}
                   style={{ left: it.x * CELL, top: it.y * CELL, width: iw, height: ih, fontSize: Math.min(iw, ih) * 0.7, transform: `rotate(${it.rotation}deg)`, touchAction: "none" }}>
                   <span className="pointer-events-none select-none">{c?.icon ?? "📦"}</span>
                   {!readOnly ? (
-                    <div className="absolute -top-3 right-0 hidden gap-0.5 group-hover:flex" style={{ transform: `rotate(-${it.rotation}deg)` }}>
+                    <div className="absolute -top-3 right-0 hidden gap-0.5 group-focus-within:flex group-hover:flex" style={{ transform: `rotate(-${it.rotation}deg)` }}>
                       <button onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); rotate(it); }} className="rounded bg-ink px-1 text-[10px]" aria-label="Rotate">⟳</button>
                       <button onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); del(it); }} className="rounded bg-rose-600 px-1 text-[10px]" aria-label="Remove">✕</button>
                     </div>
@@ -112,7 +112,7 @@ export default function HouseEditor({ houseId, rooms, backyard, items: initial, 
         </div>
         {!readOnly ? (
           <div className="flex-1">
-            <div className="label">Choose an item, then click the floor to place it · drag to move · hover to rotate or remove</div>
+            <div className="label">Choose an item, then click the floor to place it · drag to move · hover or tap to rotate or remove</div>
             <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4">
               {palette.map((c) => {
                 const stock = c.price === 0 ? "free" : `${available[c.id] ?? 0} owned`;
